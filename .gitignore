@@ -1,0 +1,5 @@
+backend/config.json
+backend/venv/
+backend/__pycache__/
+*.pyc
+.DS_Store

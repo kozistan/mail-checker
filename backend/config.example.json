@@ -1,0 +1,12 @@
+{
+  "poll_interval": 300,
+  "port": 5555,
+  "accounts": [
+    {
+      "key": "my-gmail",
+      "email": "you@gmail.com",
+      "imap_server": "imap.gmail.com",
+      "webmail": "https://mail.google.com/mail/u/?authuser=you@gmail.com"
+    }
+  ]
+}

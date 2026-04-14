@@ -1,0 +1,368 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  color: #1d1d1f;
+  background: #f5f5f7;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #1d1d1f;
+}
+
+.section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Account cards */
+
+.account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f2;
+}
+
+.account-card:last-of-type {
+  border-bottom: none;
+}
+
+.account-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-email {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.account-meta {
+  font-size: 12px;
+  color: #86868b;
+  margin-top: 2px;
+}
+
+.account-meta .tag {
+  display: inline-block;
+  background: #e5e5e7;
+  color: #636366;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+.account-meta .tag.ok {
+  background: #d1f2eb;
+  color: #1e8449;
+}
+
+.account-meta .tag.error {
+  background: #fde8e8;
+  color: #c0392b;
+}
+
+.account-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover {
+  background: #f5f5f7;
+}
+
+.btn-primary {
+  background: #007aff;
+  color: #fff;
+  border-color: #007aff;
+}
+
+.btn-primary:hover {
+  background: #0066d6;
+}
+
+.btn-primary:disabled {
+  background: #86868b;
+  border-color: #86868b;
+  cursor: not-allowed;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.btn-danger {
+  color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.btn-danger:hover {
+  background: #fde8e8;
+}
+
+#addBtn {
+  margin-top: 12px;
+}
+
+/* Fields */
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.field-row label {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.field-row select {
+  padding: 6px 10px;
+  border: 1px solid #d1d1d6;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+/* Status */
+
+.status-info {
+  font-size: 13px;
+  color: #86868b;
+}
+
+/* Modal */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  width: 420px;
+  max-width: 90vw;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #636366;
+}
+
+.field input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d1d6;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #007aff;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+}
+
+.field small {
+  display: block;
+  font-size: 11px;
+  color: #86868b;
+  margin-top: 3px;
+}
+
+.form-error {
+  background: #fde8e8;
+  color: #c0392b;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.form-error.hidden {
+  display: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Dark mode */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #f5f5f7;
+    background: #1c1c1e;
+  }
+
+  .section {
+    background: #2c2c2e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .account-card {
+    border-bottom-color: #38383a;
+  }
+
+  .account-meta .tag {
+    background: #38383a;
+    color: #98989d;
+  }
+
+  .account-meta .tag.ok {
+    background: #1e3a2f;
+    color: #2ecc71;
+  }
+
+  .account-meta .tag.error {
+    background: #3a1e1e;
+    color: #e74c3c;
+  }
+
+  .btn {
+    background: #38383a;
+    color: #f5f5f7;
+    border-color: #48484a;
+  }
+
+  .btn:hover {
+    background: #48484a;
+  }
+
+  .btn-primary {
+    background: #0a84ff;
+    border-color: #0a84ff;
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: #0066d6;
+  }
+
+  .btn-danger {
+    color: #ff453a;
+    border-color: #ff453a;
+  }
+
+  .btn-danger:hover {
+    background: rgba(255, 69, 58, 0.15);
+  }
+
+  .field-row select {
+    background: #38383a;
+    color: #f5f5f7;
+    border-color: #48484a;
+  }
+
+  .modal-backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .modal-content {
+    background: #2c2c2e;
+  }
+
+  .field input {
+    background: #38383a;
+    color: #f5f5f7;
+    border-color: #48484a;
+  }
+
+  .field input:focus {
+    border-color: #0a84ff;
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.2);
+  }
+
+  .form-error {
+    background: #3a1e1e;
+    color: #ff453a;
+  }
+
+  h2 {
+    color: #f5f5f7;
+  }
+}

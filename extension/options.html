@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Mail Checker — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Mail Checker</h1>
+
+    <section class="section">
+      <h2>Accounts</h2>
+      <div id="accounts"></div>
+      <button id="addBtn" class="btn btn-primary">+ Add Account</button>
+    </section>
+
+    <section class="section">
+      <h2>Poll Interval</h2>
+      <div class="field-row">
+        <label for="pollInterval">Check every</label>
+        <select id="pollInterval">
+          <option value="60">1 minute</option>
+          <option value="120">2 minutes</option>
+          <option value="300" selected>5 minutes</option>
+          <option value="600">10 minutes</option>
+          <option value="900">15 minutes</option>
+          <option value="1800">30 minutes</option>
+          <option value="3600">1 hour</option>
+        </select>
+        <button id="saveIntervalBtn" class="btn btn-small">Save</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Status</h2>
+      <div id="statusInfo" class="status-info">Loading...</div>
+    </section>
+  </div>
+
+  <!-- Add/Edit Account Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="modalTitle">Add Account</h3>
+      <form id="accountForm">
+        <input type="hidden" id="editKey" value="">
+        <div class="field">
+          <label for="accKey">Key (identifier)</label>
+          <input type="text" id="accKey" placeholder="e.g. my-gmail" pattern="[a-z0-9_-]+" required>
+          <small>Lowercase, hyphens/underscores only. Used as Keychain ID.</small>
+        </div>
+        <div class="field">
+          <label for="accEmail">Email address</label>
+          <input type="email" id="accEmail" placeholder="user@example.com" required>
+        </div>
+        <div class="field">
+          <label for="accImap">IMAP server</label>
+          <input type="text" id="accImap" placeholder="imap.gmail.com" required>
+        </div>
+        <div class="field">
+          <label for="accWebmail">Webmail URL</label>
+          <input type="url" id="accWebmail" placeholder="https://mail.google.com/...">
+        </div>
+        <div class="field">
+          <label for="accPassword">IMAP password</label>
+          <input type="password" id="accPassword" placeholder="App Password or IMAP password">
+          <small id="passwordHint">Required for new accounts. Leave empty to keep existing.</small>
+        </div>
+        <div id="formError" class="form-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn">Cancel</button>
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

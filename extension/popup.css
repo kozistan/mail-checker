@@ -1,0 +1,290 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  max-height: 520px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 13px;
+  color: #1d1d1f;
+  background: #f5f5f7;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 8px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e7;
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.header .badge {
+  background: #e74c3c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 8px;
+}
+
+.header .badge.zero {
+  background: #86868b;
+}
+
+.btn-refresh {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: #007aff;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.15s;
+}
+.btn-refresh:hover { background: rgba(0, 0, 0, 0.06); }
+
+.btn-refresh .icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.btn-refresh.spinning .icon {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+#content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.account-group {
+  margin-top: 8px;
+}
+
+.account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #86868b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.account-header:hover { color: #007aff; }
+
+.account-header .count {
+  background: #e5e5e7;
+  color: #86868b;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+
+.account-header .count.active {
+  background: #007aff;
+  color: #fff;
+}
+
+.account-error {
+  padding: 4px 16px;
+  font-size: 11px;
+  color: #e74c3c;
+}
+
+.email-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 16px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f2;
+  transition: background 0.15s;
+}
+
+.email-item:hover {
+  background: #e8f0fe;
+}
+
+.email-item:last-child {
+  border-bottom: none;
+}
+
+.email-main {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.email-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.email-from {
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.email-date {
+  font-size: 11px;
+  color: #86868b;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.email-subject {
+  font-size: 13px;
+  color: #1d1d1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.email-snippet {
+  font-size: 12px;
+  color: #86868b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #c7c7cc;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 4px;
+  margin-left: 6px;
+  margin-top: 2px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+.btn-delete:hover {
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.status-bar {
+  padding: 8px 16px;
+  font-size: 11px;
+  color: #86868b;
+  text-align: center;
+  background: #fff;
+  border-top: 1px solid #e5e5e7;
+  flex-shrink: 0;
+}
+
+.empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: #86868b;
+}
+
+.error {
+  padding: 12px 16px;
+  color: #e74c3c;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #f5f5f7;
+    background: #1c1c1e;
+  }
+
+  .header {
+    background: #2c2c2e;
+    border-bottom-color: #38383a;
+  }
+
+  .email-item {
+    background: #2c2c2e;
+    border-bottom-color: #38383a;
+  }
+
+  .email-item:hover {
+    background: #3a3a3c;
+  }
+
+  .email-subject {
+    color: #f5f5f7;
+  }
+
+  .email-snippet {
+    color: #98989d;
+  }
+
+  .account-header .count {
+    background: #38383a;
+    color: #98989d;
+  }
+
+  .account-header .count.active {
+    background: #0a84ff;
+    color: #fff;
+  }
+
+  .status-bar {
+    background: #2c2c2e;
+    border-top-color: #38383a;
+  }
+
+  .btn-refresh {
+    color: #0a84ff;
+  }
+  .btn-refresh:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-delete {
+    color: #48484a;
+  }
+  .btn-delete:hover {
+    color: #ff453a;
+    background: rgba(255, 69, 58, 0.15);
+  }
+
+  .email-item:last-child {
+    border-bottom: none;
+  }
+}
